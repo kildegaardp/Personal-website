@@ -105,12 +105,19 @@
     @media (pointer: coarse) { .pk .pk-inline::after { content: ""; position: absolute; inset: -10px -8px; } }
     .pk-more:focus { outline: none; }
     .pk section[aria-label="About"] p { color: var(--body); }
-    .pk section[aria-label="Experience"] { margin-top: -20px; border-top: 1px solid var(--rule); }
+    .pk section.xp { margin-top: -20px; }
+    .pk .xp-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+    .pk .xp-head h2 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--quiet); }
+    .pk .pk-sort { margin-right: -8px; }
+    .pk .pk-sort .pk-asc, .pk .pk-sort .pk-tip-desc, .pk .pk-sort[data-order="asc"] .pk-desc, .pk .pk-sort[data-order="asc"] .pk-tip-asc { display: none; }
+    .pk .pk-sort[data-order="asc"] .pk-asc, .pk .pk-sort[data-order="asc"] .pk-tip-desc { display: inline; }
+    .pk .pk-sort:focus-visible .pk-tip { opacity: 1; transform: none; }
+    @media (hover: hover) { .pk .pk-sort:hover .pk-tip { opacity: 1; transform: none; } }
     .pk-card { max-width: calc(100vw - 32px); }
     @media (max-width: 520px) {
       .pk main { padding: clamp(48px, 14vh, 120px) 20px 112px !important; gap: 40px !important; }
       .pk article { padding-block: 24px; }
-      .pk section[aria-label="Experience"] { margin-top: -8px; }
+      .pk section.xp { margin-top: -8px; }
       .entry-heading { column-gap: 8px; }
       .year { font-size: 13px; }
     }
@@ -154,21 +161,22 @@
           <div class="pk-more" id="more-about-me" tabindex="-1" hidden style="display: flex; flex-direction: column; gap: 20px;">
         <p style="margin: 0">I love the early stages of building something, when the opportunity is clear enough to get excited about but most of the important questions are still unanswered.</p>
             <p style="margin: 0">I'm impatient by nature and like seeing progress every day. But I care just as much about where we're heading and making sure everyone understands why.</p>
-            <p style="margin: 0;">I've always wanted to be the best at whatever I do. Growing up, that earned me national championship medals in six different sports and eventually took me onto the World Tour in beach volleyball. I'm still competitive, and I'm happiest on a team where we push each other to get better. <button type="button" class="pk-inline" data-less aria-expanded="true" aria-controls="more-about-me">Show less<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></p>
+            <p style="margin: 0;">I've always wanted to be the best at whatever I do. Growing up, that earned me national championship medals in six different sports and eventually took me onto the World Tour in beach volleyball. I'm still competitive and I'm happiest on a team where we push each other to get better. <button type="button" class="pk-inline" data-less aria-expanded="true" aria-controls="more-about-me">Show less<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button></p>
           </div>
       </div>
     </section>
 
-    <section aria-label="Experience" style="display: flex; flex-direction: column;">
+    <section class="xp" aria-labelledby="xp-title" style="display: flex; flex-direction: column;">
+      <div class="xp-head"><h2 id="xp-title">Experience</h2><button type="button" class="pk-icon pk-sort" data-order="desc" aria-label="Sort by year: show earliest first"><svg class="pk-desc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="M11 4h10"></path><path d="M11 8h7"></path><path d="M11 12h4"></path></svg><svg class="pk-asc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path><path d="M11 12h4"></path><path d="M11 16h7"></path><path d="M11 20h10"></path></svg><span class="pk-tip" aria-hidden="true"><span class="pk-tip-asc">Show earliest first</span><span class="pk-tip-desc">Show latest first</span></span></button></div><span class="pk-sr" role="status" aria-live="polite" data-sort-status></span>
       <article id="sabbatical"><div class="entry-heading"><span style="display: inline-flex; align-items: center; gap: 8px;"><span>Sabbatical</span><span class="now">Now</span></span><span class="year">2026</span></div><p>I took a year off to spend time with my son, <span class="pk-hover" tabindex="0" data-card="sabbatical">August</span>, and explore how far I could go building software independently with Claude Code and Codex.</p><p>I designed, built and shipped <a href="https://feedbaq.to" target="_blank" rel="noopener" data-card="feedbaq">Feedbaq</a>, <a href="https://keeljournal.app" target="_blank" rel="noopener" data-card="keel">Keel</a>, <a href="https://apps.apple.com/us/app/oneathlete-train-your-mind/id6446815236" target="_blank" rel="noopener" data-card="oneathlete">OneAthlete</a> and <a href="https://getrecruited.cc" target="_blank" rel="noopener" data-card="getrecruited">GetRecruited</a>, reaching a combined 15,000 users and $12,000 in revenue.</p></article>
       <article id="maze"><div style="display: flex; flex-direction: column; gap: 2px;"><div class="entry-heading" style="font-weight: 500; font-style: normal"><a style="font-weight: inherit" href="https://maze.co" target="_blank" rel="noopener" data-card="maze">Maze</a><span class="year">2022–2025</span></div><p>Maze is a product and market research platform used by Meta, Revolut, Ramp and Instacart. I joined after its Series A and spent four years helping expand the business into enterprise research and AI.</p></div>
         <div class="maze-role"><div class="entry-heading"><span class="position">Staff Product Manager</span><span class="year">2025</span></div><p>I led the development of Maze's AI interviewer, an autonomous agent that conducts and analyzes user interviews. It became central to our AI strategy and helped close enterprise deals with Meta and Ramp.</p><p>I owned the product end to end, including writing the prompts and evals. I also mentored fellow PMs building AI products and developed the eval frameworks adopted across Maze.</p></div>
         <div class="maze-role"><div class="entry-heading"><span class="position">Senior Product Manager</span><span class="year">2022–2024</span></div><p>I led the team that built Interview Studies, Maze's moderated research product. It helped turn Maze from a self-serve usability testing tool into an enterprise research platform.</p><p>Interview Studies was core to increasing our average contract value from $3K to $35K, with multiple six-figure deals, and I received Maze's High Impact Award in 2025.</p></div></article>
       <article><div class="entry-heading"><a href="https://formalize.com" target="_blank" rel="noopener" data-card="formalize">Formalize</a><span class="year">2023–2026</span></div><span style="color: var(--quiet);">Product Advisor</span><p>Formalize is a Series B compliance software company. I advised the executive team on product strategy, organizational development and execution.</p></article>
       <article><div class="entry-heading"><a href="https://contractbook.com" target="_blank" rel="noopener" data-card="contractbook">Contractbook</a><span class="year">2021</span></div><span style="color: var(--quiet);">Product Manager</span><p>Backed by Gradient and Bessemer, Contractbook helps SMBs centralize and automate their contract management.</p><p>I led the automations and integrations team, which drove 50% of new MRR in 2021.</p></article>
-      <article><div class="entry-heading"><a href="https://techsavvy.media/elitesportsmand-starter-twitch-for-det-sport-du-ikke-ser-i-tv__trashed/" target="_blank" rel="noopener" data-card="sidecourt">Sidecourt</a><span class="year">2017–2020</span></div><span style="color: var(--quiet);">Founder &amp; CEO</span><p>Having spent years competing in sports that rarely made it onto television, I founded Sidecourt straight out of university to give teams a way to broadcast their own games.</p><p>I raised a pre-seed round and built a team of five. Together, we developed one of the first peer-to-peer Full HD mobile streaming apps.</p><p>More than 150 teams across Europe used Sidecourt, reaching 150,000 users with an average session of 22 minutes.</p></article>
+      <article><div class="entry-heading"><a href="https://techsavvy.media/elitesportsmand-starter-twitch-for-det-sport-du-ikke-ser-i-tv__trashed/" target="_blank" rel="noopener" data-card="sidecourt">Sidecourt</a><span class="year">2017–2020</span></div><span style="color: var(--quiet);">Founder &amp; CEO</span><p>Having spent years competing in sports that rarely made it to television, I founded Sidecourt straight out of university to give every team a way to broadcast their games.</p><p>I raised a pre-seed round and built a team of five. Together, we developed one of the first peer-to-peer Full HD mobile streaming apps.</p><p>More than 150 teams across Europe used Sidecourt, reaching 150,000 users with an average session of 22 minutes.</p></article>
       <article><div class="entry-heading"><a href="https://www.eifo.dk/en/" target="_blank" rel="noopener" data-card="vf">Vækstfonden</a><span class="year">2015–2016</span></div><span style="color: var(--quiet);">Investment Analyst</span><p>Vækstfonden was one of Denmark's leading venture investors, with investments in Universal Robots, OnRobot and Muuto. I assessed more than 100 software, robotics and medtech startups and presented my findings to the investment partners.</p></article>
-      <article><div class="entry-heading"><a href="https://www.cbs.dk/en/study-programmes/master-programmes/msc-economics-and-business-administration-management-innovation" target="_blank" rel="noopener" data-card="cbs">Copenhagen Business School</a><span class="year">2013–2016</span></div><p>Master's degree in Economics and Business Administration, specializing in Management of Innovation and Business Development.</p></article>
+      <article><div class="entry-heading"><a href="https://www.cbs.dk/en/study-programmes/master-programmes/msc-economics-and-business-administration-management-innovation" target="_blank" rel="noopener" data-card="cbs">Copenhagen Business School</a><span class="year">2013–2016</span></div><p>I completed a master's degree in Economics and Business Administration, specializing in Management of Innovation and Business Development.</p></article>
       <article id="sport"><div class="entry-heading"><a href="https://www.youtube.com/watch?v=zt_mfBcsu3c" target="_blank" rel="noopener" data-card="beach">Athlete</a><span class="year">2000–2016</span></div><p>I represented Denmark on the World Tour in beach volleyball, reaching the world's top 50 and winning three Northern European Championships.</p><p>I also represented Denmark in table tennis at the European Youth Championships and won Danish championship medals in beach volleyball, volleyball, table tennis, tennis, badminton and football.</p></article>
     </section>
 
@@ -229,6 +237,22 @@
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     t.remove();
     if (ok) copied(); else location.href = 'mailto:' + email;
+  });
+  const xp = document.querySelector('section.xp');
+  const sortBtn = xp.querySelector('.pk-sort');
+  const sortStatus = xp.querySelector('[data-sort-status]');
+  sortBtn.addEventListener('click', () => {
+    const asc = sortBtn.dataset.order !== 'asc';
+    const run = () => {
+      [...xp.querySelectorAll(':scope > article')].reverse().forEach((a) => xp.appendChild(a));
+      const maze = xp.querySelector('#maze');
+      [...maze.querySelectorAll(':scope > .maze-role')].reverse().forEach((r) => maze.appendChild(r));
+      sortBtn.dataset.order = asc ? 'asc' : 'desc';
+      sortBtn.setAttribute('aria-label', asc ? 'Sort by year: show latest first' : 'Sort by year: show earliest first');
+      sortStatus.textContent = asc ? 'Experience sorted earliest first' : 'Experience sorted latest first';
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(run);
+    else run();
   });
   const panel = document.getElementById('more-about-me');
   const more = document.querySelector('[data-more]');
